@@ -1,0 +1,97 @@
+/* ЦВЕТА И ШРИФТЫ: поменяй здесь, и изменится вся страница */
+:root {
+  --ink: #1c2b22;
+  --tomato: #c93a22;
+  --green: #cfe5c6;
+  --title: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+  --text: "Figtree", "Segoe UI", sans-serif;
+  --side: clamp(20px, 6vw, 88px);
+}
+
+* { box-sizing: border-box; }
+
+/* Скрытые блоки остаются скрытыми, даже если ниже им задан display */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font: 400 1.125rem/1.55 var(--text);
+  color: var(--ink);
+  background: #fff;
+}
+
+h1, h2 { margin: 0; font-family: var(--title); font-weight: 700; line-height: 1.05; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 4.6vw, 4.25rem); letter-spacing: -0.02em; }
+h1 span { display: block; } /* вторая фраза всегда с новой строки */
+h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+
+main { display: grid; grid-template-columns: 1.15fr 1fr; }
+
+/* ПРЕДЛОЖЕНИЕ И ФОРМА */
+.offer { padding: 40px var(--side) 72px; }
+.brand { margin: 0 0 clamp(36px, 7vw, 88px); font: 700 1.25rem var(--title); color: var(--tomato); }
+.lead { max-width: 32em; margin: 22px 0 32px; }
+
+label { display: block; margin-bottom: 8px; font-weight: 600; }
+.row { display: flex; gap: 10px; max-width: 560px; }
+
+input, button { min-height: 54px; border-radius: 8px; font: inherit; }
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 16px;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  background: #fff;
+}
+
+input::placeholder { color: #66736b; }
+input[aria-invalid="true"] { border-color: var(--tomato); }
+
+button {
+  padding: 0 24px;
+  border: 0;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--tomato);
+  cursor: pointer;
+}
+
+button:hover { background: #a92d18; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.error { margin: 10px 0 0; font-weight: 600; color: var(--tomato); }
+.error:empty { display: none; }
+.note { margin: 10px 0 0; font-size: 1rem; color: #4c5a51; }
+
+.thanks { max-width: 560px; padding: 26px 28px; border-radius: 8px; background: var(--green); }
+.thanks:focus { outline: none; }
+.thanks p { margin: 12px 0 0; }
+
+/* КАРТИНКА: ручка сковороды уходит за нижний край */
+.picture { display: flex; align-items: flex-end; justify-content: center; overflow: hidden; padding: 40px 32px 0; background: var(--green); }
+.picture svg { display: block; width: min(100%, 500px); }
+
+/* ЧТО ВНУТРИ */
+.inside { grid-column: 1 / -1; padding: 64px var(--side); color: #fff; background: var(--ink); }
+.inside ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 28px 0 0; padding: 0; list-style: none; }
+.inside b { display: block; margin-bottom: 4px; color: #ffbe2e; }
+
+footer { padding: 22px var(--side); font-size: 1rem; color: #4c5a51; }
+
+/* ТЕЛЕФОН И ПЛАНШЕТ */
+@media (max-width: 860px) {
+  main { grid-template-columns: 1fr; }
+  .offer { padding: 24px var(--side) 44px; }
+  .brand { margin-bottom: 30px; }
+  .picture svg { width: min(78%, 360px); }
+  .inside { padding-block: 48px; }
+  .inside ul { grid-template-columns: 1fr; gap: 22px; }
+}
+
+@media (max-width: 520px) {
+  .row { flex-direction: column; }
+  input { flex: none; }
+}
